@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Regresi Linear Berganda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Kalkulator Regresi Linear Berganda</h1>
+        <p class="subtitle">Y = b₀ + b₁X₁ + b₂X₂ + ... + bₙXₙ</p>
+        
+        <div class="input-section">
+            <h2>Input Data</h2>
+            <div class="data-input">
+                <div class="input-group">
+                    <label>Jumlah Variabel Independen (X):</label>
+                    <input type="number" id="numVariables" value="2" min="1" max="5" onchange="updateInputFields()">
+                </div>
+                <div id="variableInputs"></div>
+                <div class="input-group">
+                    <label>Y (Variabel Dependen):</label>
+                    <input type="text" id="yValues" placeholder="Contoh: 10, 15, 20, 25, 30">
+                    <small>Pisahkan dengan koma</small>
+                </div>
+            </div>
+            <button onclick="calculate()">Hitung Regresi</button>
+            <button onclick="useExample()" class="btn-secondary">Gunakan Contoh Data</button>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Hasil Perhitungan</h2>
+            
+            <div class="result-box">
+                <h3>Persamaan Regresi:</h3>
+                <p class="equation" id="equation"></p>
+            </div>
+
+            <div class="steps">
+                <h3>Langkah-langkah Perhitungan:</h3>
+                
+                <div class="step">
+                    <h4>Langkah 1: Tabel Data Input</h4>
+                    <div id="dataTable"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 2: Matriks X (dengan kolom intercept)</h4>
+                    <div id="matrixX"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 3: Matriks Y</h4>
+                    <div id="matrixY"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 4: Matriks X<sup>T</sup> (Transpose X)</h4>
+                    <div id="matrixXT"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 5: Matriks X<sup>T</sup>X</h4>
+                    <div id="matrixXTX"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 6: Matriks (X<sup>T</sup>X)<sup>-1</sup> (Invers)</h4>
+                    <div id="matrixInverse"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 7: Matriks X<sup>T</sup>Y</h4>
+                    <div id="matrixXTY"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 8: Koefisien Regresi B = (X<sup>T</sup>X)<sup>-1</sup>X<sup>T</sup>Y</h4>
+                    <div id="coefficients"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 9: Koefisien Determinasi (R²)</h4>
+                    <div id="rSquared"></div>
+                </div>
+
+                <div class="step">
+                    <h4>Langkah 10: Adjusted R²</h4>
+                    <div id="adjustedR2"></div>
+                </div>
+            </div>
+
+            <div class="prediction-section">
+                <h3>Prediksi Nilai Y</h3>
+                <div id="predictionInputs"></div>
+                <button onclick="predict()">Prediksi</button>
+                <div id="predictionResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
